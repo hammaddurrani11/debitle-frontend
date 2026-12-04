@@ -74,3 +74,17 @@ export interface BusinessEntityRecord {
   cityState: string
   baseCurrency: string
 }
+
+export type SubscriptionTab =
+  | 'subscription-details'
+  | 'billing-history'
+  | 'users'
+  | 'renewal'
+
+export interface BillingHistoryRecord {
+  invoiceNumber: string
+  invoiceDate: string
+  plan: string
+  amount: string
+  status: 'Paid' | 'Pending'
+}

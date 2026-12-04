@@ -1,8 +1,4 @@
-import {
-  CreditCard,
-  FolderKanban,
-  type LucideIcon,
-} from 'lucide-react'
+import { FolderKanban, type LucideIcon } from 'lucide-react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ClientLayout } from './components/layout/ClientLayout'
 import { ComingSoonView } from './components/ui/ComingSoonView'
@@ -21,6 +17,7 @@ import { PaymentMethodsPage } from './pages/client/PaymentMethodsPage'
 import { PurchaseInvoicesPage } from './pages/client/PurchaseInvoicesPage'
 import { RecycleBinPage } from './pages/client/RecycleBinPage'
 import { SaleInvoicesPage } from './pages/client/SaleInvoicesPage'
+import { SubscriptionBillingPage } from './pages/client/SubscriptionBillingPage'
 import { UploadHistoryPage } from './pages/client/UploadHistoryPage'
 import { UserProfilePage } from './pages/client/UserProfilePage'
 import { VatGstRatesPage } from './pages/client/VatGstRatesPage'
@@ -36,12 +33,6 @@ const SETTINGS_SECTION_ROUTES: readonly {
     title: 'Project Management',
     subtitle: 'Manage your projects and workspace access.',
     icon: FolderKanban,
-  },
-  {
-    path: 'subscriptions-billing',
-    title: 'Subscriptions & Billing',
-    subtitle: 'Manage your subscription plan, invoices, and billing.',
-    icon: CreditCard,
   },
 ]
 
@@ -75,6 +66,10 @@ function App() {
           <Route path="business-profile" element={<BusinessProfilePage />} />
           <Route path="add-business" element={<AddNewBusinessPage />} />
           <Route path="user-profile" element={<UserProfilePage />} />
+          <Route
+            path="subscriptions-billing"
+            element={<SubscriptionBillingPage />}
+          />
           {SETTINGS_SECTION_ROUTES.map((section) => (
             <Route
               key={section.path}
